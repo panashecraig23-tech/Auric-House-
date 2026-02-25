@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auric House | Artist Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f0f0f; color: #e5e5e5; }
+        .gold-gradient {
+            background: linear-gradient(45deg, #d4af37, #f9e295, #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border { border: 1px solid #d4af37; }
+        .gold-bg { background-color: #d4af37; }
+        .gold-bg:hover { background-color: #b8860b; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+
+    <div class="max-w-2xl w-full bg-[#1a1a1a] p-8 rounded-2xl shadow-2xl border border-gray-800">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold gold-gradient uppercase tracking-widest">Auric House</h1>
+            <p class="text-gray-400 mt-2">Official Artist Onboarding Portal</p>
+        </div>
+
+        <form id="registrationForm" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Stage Name / Artist Name</label>
+                    <input type="text" id="artistName" required class="w-full p-3 bg-transparent border border-gray-700 rounded-lg focus:outline-none focus:border-[#d4af37] transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Email Address</label>
+                    <input type="email" id="email" required class="w-full p-3 bg-transparent border border-gray-700 rounded-lg focus:outline-none focus:border-[#d4af37] transition">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Genre / Style</label>
+                    <input type="text" id="genre" placeholder="e.g. Afrobeats, Hip-Hop" class="w-full p-3 bg-transparent border border-gray-700 rounded-lg focus:outline-none focus:border-[#d4af37] transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Instagram Handle</label>
+                    <input type="text" id="social" placeholder="@username" class="w-full p-3 bg-transparent border border-gray-700 rounded-lg focus:outline-none focus:border-[#d4af37] transition">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-2">Artist Bio</label>
+                <textarea id="bio" rows="4" class="w-full p-3 bg-transparent border border-gray-700 rounded-lg focus:outline-none focus:border-[#d4af37] transition"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 gold-bg text-black font-bold rounded-lg uppercase tracking-wider transition duration-300">
+                Register with Auric House
+            </button>
+        </form>
+
+        <div id="responseMessage" class="mt-4 text-center hidden font-semibold"></div>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('artistName').value,
+                email: document.getElementById('email').value,
+                genre: document.getElementById('genre').value,
+                social: document.getElementById('social').value,
+                bio: document.getElementById('bio').value
+            };
+
+            // Logic to send data would go here
+            console.log("Artist Data Captured:", formData);
+            
+            const msg = document.getElementById('responseMessage');
+            msg.innerText = "Application Sent Successfully. Welcome to the House.";
+            msg.classList.remove('hidden');
+            msg.classList.add('text-yellow-500');
+            
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
